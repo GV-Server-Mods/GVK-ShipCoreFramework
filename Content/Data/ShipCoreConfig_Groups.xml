@@ -1153,18 +1153,8 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
-      <TypeId>ConveyorSorter</TypeId>
-      <SubtypeId>Missile_Torpedo_Large_NPC</SubtypeId>
-      <CountWeight>1</CountWeight>
-    </BlockTypes>
-    <BlockTypes>
       <TypeId>SmallMissileLauncher</TypeId>
       <SubtypeId>LargeBlockTorpedoLauncher_NPC</SubtypeId>
-      <CountWeight>1</CountWeight>
-    </BlockTypes>
-    <BlockTypes>
-      <TypeId>ConveyorSorter</TypeId>
-      <SubtypeId>Missile_Torpedo_Small_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
