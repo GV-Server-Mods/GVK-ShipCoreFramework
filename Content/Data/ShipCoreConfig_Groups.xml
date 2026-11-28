@@ -61,7 +61,7 @@
   <BlockGroup>
     <Name>UP Weapons</Name>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>GVK_AvengerGatlingTurret</SubtypeId>
       <CountWeight>6</CountWeight>
     </BlockTypes>
@@ -595,7 +595,7 @@
   <BlockGroup>
     <Name>H Weapons</Name>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>GVK_AvengerGatlingTurret</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -928,7 +928,7 @@
   <BlockGroup>
     <Name>H NPC Blocks</Name>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>GVK_AvengerGatlingTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
