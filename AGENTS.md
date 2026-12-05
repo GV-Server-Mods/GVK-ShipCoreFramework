@@ -6,7 +6,12 @@ The grid classes of the GV: Deserts of Kharak (GVK) server, as a content pack fo
 
 ### Required skills
 
-Load each skill below with the Skill tool before you read or edit the files it covers. This holds for every task, follow-ups included.
+Load skills with the Skill tool before you read or edit what they cover, in every task, follow-ups included.
 
-- `se-dev-kharak`: every file here: GVK server context, zones, factions, naming and the owner's workflow.
-- `se-dev-shipcore`: every core and limit definition here.
+Baseline, loaded first for any task here (skip it for typos, README, CI or git housekeeping):
+- `se-dev-kharak`: GVK server context, zones, factions, naming and the owner's workflow.
+- `se-dev-shipcore`: every core, limit and content pack definition here.
+
+Triggers, loaded only when your task hits them:
+- When you write player-facing text (Workshop description, release notes), load `elements-of-style`.
+- When you edit AGENTS.md or CLAUDE.md, load `writing-for-agents`.
