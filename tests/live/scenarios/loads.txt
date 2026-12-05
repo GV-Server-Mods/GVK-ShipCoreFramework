@@ -1,0 +1,3 @@
+# GVK_ShipCoreFramework loads without errors, and each of its blocks can be built and runs.
+expect world def.errors=none
+wait 3

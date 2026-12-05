@@ -5,3 +5,4 @@ MDK/
 .vs/
 *.user
 *.suo
+setk.local.props

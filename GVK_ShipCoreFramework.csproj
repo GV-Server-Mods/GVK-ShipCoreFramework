@@ -37,4 +37,10 @@
     <None Remove="thumb.png" />
     <None Remove="thumb.jpg" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**;out\**" />
+    <EmbeddedResource Remove="tests\**;out\**" />
+    <None Remove="tests\**;out\**" />
+    <AdditionalFiles Remove="tests\**;out\**" />
+  </ItemGroup>
 </Project>
