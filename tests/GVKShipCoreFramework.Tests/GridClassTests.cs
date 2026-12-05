@@ -4,9 +4,9 @@ using System.Linq;
 using System.Xml.Linq;
 using SETestKit.Testing;
 
-// Runbook E5 (hub #835, #644), read from the content pack's XML: the Ship Core Framework runs in the engine, but
-// the GVK tools it limits (GVK_ToolCore_Tools) do not load there as a second mod, so `/core limits` on a grid with
-// them cannot be run. These tests check the same rules in the files the framework reads.
+// Runbook E5 (hub #835, #644), read from the content pack's XML. tests/live/scenarios/tools-by-core.txt runs the same
+// rules in the engine with the framework itself; these also cover what it does not reach: the Small and Heavy cores,
+// the count weights and the point budgets.
 namespace GVKShipCoreFramework.Tests
 {
     public class GridClassTests

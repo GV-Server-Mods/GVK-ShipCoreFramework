@@ -1,0 +1,50 @@
+# Runbook E5 (hub #835, #644): what the pack's cores do to the GVK tools, enforced by the Ship Core Framework itself in
+# the engine. The framework needs a no-core profile selected and the world reloaded once. A blocked tool is switched
+# off at once (the Restricted limits, max 0); an allowed one stays on. Each grid is a station with its core beacon
+# (GVK_Settings), the tool under test and a battery.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+# Light and Medium grids: welder, grinder and drill are allowed; the Salvage Beam Turret is blocked (0).
+build light LargeBlockBeacon GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock owner=player pin
+build med LargeBlockBeacon_MediumCore GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock owner=player pin
+expect light/GVK_LargeShipWelder enabled=true within=5
+expect light/GVK_LargeShipGrinder enabled=true
+expect light/GVK_LargeBlockDrill enabled=true
+expect light/GVK_LargeSalvageBeamTurret enabled=false within=10
+expect med/GVK_LargeShipWelder enabled=true
+expect med/GVK_LargeShipGrinder enabled=true
+expect med/GVK_LargeBlockDrill enabled=true
+expect med/GVK_LargeSalvageBeamTurret enabled=false within=10
+
+# Scrap and Shield grids: every tool is blocked.
+build scrap LargeBlockBeacon_Scrap GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock owner=player pin
+build shield LargeBlockBeacon_ShieldCore GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock owner=player pin
+expect scrap/GVK_LargeShipWelder enabled=false within=5
+expect scrap/GVK_LargeShipGrinder enabled=false
+expect scrap/GVK_LargeBlockDrill enabled=false
+expect scrap/GVK_LargeSalvageBeamTurret enabled=false within=10
+expect shield/GVK_LargeShipWelder enabled=false
+expect shield/GVK_LargeShipGrinder enabled=false
+expect shield/GVK_LargeBlockDrill enabled=false
+expect shield/GVK_LargeSalvageBeamTurret enabled=false within=10
+
+# Pipeline grid: welder, grinder and turret are blocked; the drill is what the core is for, so it stays on.
+build pipe LargeBlockBeacon_Pipeline GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock owner=player pin
+expect pipe/GVK_LargeShipWelder enabled=false within=5
+expect pipe/GVK_LargeShipGrinder enabled=false
+expect pipe/GVK_LargeSalvageBeamTurret enabled=false within=10
+expect pipe/GVK_LargeBlockDrill enabled=true
+
+# Support grid: 4 Salvage Beam Turrets are allowed and a 5th is switched off (the framework shuts off the first one it
+# counts). They sit 8 cells apart to keep their sight lanes clear of each other.
+build sup LargeBlockBeacon_SupportCore GVK_LargeSalvageBeamTurret@8,0,0 GVK_LargeSalvageBeamTurret@16,0,0 GVK_LargeSalvageBeamTurret@24,0,0 GVK_LargeSalvageBeamTurret@32,0,0 GVK_LargeSalvageBeamTurret@40,0,0 LargeBlockBatteryBlock@48,0,0 owner=player pin
+expect sup/GVK_LargeSalvageBeamTurret[0] enabled=false within=10
+expect sup/GVK_LargeSalvageBeamTurret[1] enabled=true
+expect sup/GVK_LargeSalvageBeamTurret[2] enabled=true
+expect sup/GVK_LargeSalvageBeamTurret[3] enabled=true
+expect sup/GVK_LargeSalvageBeamTurret[4] enabled=true
