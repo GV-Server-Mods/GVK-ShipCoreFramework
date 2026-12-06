@@ -1,0 +1,43 @@
+# Runbook E5 (hub #844): `/core limits` on a Light and a Medium core shows each tool's points against the core's cap, and a
+# grid with no core has its tools switched off. The framework needs a no-core profile selected and the world reloaded once.
+# The command reads the grid the character faces within 50 m (the framework raycasts along the character's forward), so each
+# grid is built 8 m ahead (at=player+0,0,-8) and removed before the next. A grid anywhere else gives the chat line
+# No grid found within 50m of crosshairs. Tool points: Welder 2, Grinder 1, Drill 1, so a grid with one of each uses 4 utility points.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+# Light Core: 40 utility points, the Salvage Beam Turret is restricted (cap 0).
+build light LargeBlockBeacon GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"Ship Class: Light Core" within=10
+expect world texts~"UTILITY POINTS — 4.0 / 40.0"
+expect world texts~"Welder (2pt x1) | 2.0"
+expect world texts~"Grinder (1pt x1) | 1.0"
+expect world texts~"Drill (1pt x1) | 1.0"
+expect world texts~"RESTRICTED — 1.0 / 0.0"
+expect world texts~"Salvage Beam Turret (1pt x1) | 1.0"
+remove light
+
+# Medium Core: 60 utility points, the same tool costs.
+build med LargeBlockBeacon_MediumCore GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill GVK_LargeSalvageBeamTurret LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"Ship Class: Medium Grid" within=10
+expect world texts~"UTILITY POINTS — 4.0 / 60.0"
+expect world texts~"Welder (2pt x1) | 2.0"
+expect world texts~"RESTRICTED — 1.0 / 0.0"
+remove med
+
+# A grid with no core: the Kharak No Core profile caps welders, grinders and drills at 0 with the Damage punishment, so the
+# framework damages them (they stay enabled and working) and leaves the battery alone. The hub issue and the runbook said
+# they are switched off; the pack's ShipCoreConfig_No_Core.xml says Damage.
+build bare LargeBlockBatteryBlock GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill owner=player pin
+expect bare/GVK_LargeShipWelder integrity<100 within=60
+expect bare/GVK_LargeShipGrinder integrity<100
+expect bare/GVK_LargeBlockDrill integrity<100
+expect bare/LargeBlockBatteryBlock integrity=100
