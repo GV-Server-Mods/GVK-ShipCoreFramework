@@ -33,11 +33,18 @@ expect world texts~"Welder (2pt x1) | 2.0"
 expect world texts~"RESTRICTED — 1.0 / 0.0"
 remove med
 
-# A grid with no core: the Kharak No Core profile caps welders, grinders and drills at 0 with the Damage punishment, so the
-# framework damages them (they stay enabled and working) and leaves the battery alone. The hub issue and the runbook said
-# they are switched off; the pack's ShipCoreConfig_No_Core.xml says Damage.
+# A grid with no core: the Kharak No Core profile caps welders, grinders and drills at 0 with the ShutOff punishment, so
+# the framework switches them off and they stay off (re-enabling one switches it off again), and it leaves the battery
+# alone. The weapon, shield and rotor limits in the same profile keep the Damage punishment.
 build bare LargeBlockBatteryBlock GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill owner=player pin
-expect bare/GVK_LargeShipWelder integrity<100 within=60
-expect bare/GVK_LargeShipGrinder integrity<100
-expect bare/GVK_LargeBlockDrill integrity<100
+expect bare/GVK_LargeShipWelder enabled=false within=60
+expect bare/GVK_LargeShipGrinder enabled=false
+expect bare/GVK_LargeBlockDrill enabled=false
+expect bare/GVK_LargeShipWelder working=false
+expect bare/GVK_LargeShipGrinder working=false
+expect bare/GVK_LargeBlockDrill working=false
+expect bare/GVK_LargeShipWelder integrity=100
+expect bare/GVK_LargeShipGrinder integrity=100
+expect bare/GVK_LargeBlockDrill integrity=100
+expect bare/LargeBlockBatteryBlock enabled=true
 expect bare/LargeBlockBatteryBlock integrity=100

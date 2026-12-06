@@ -112,9 +112,6 @@
     <BlockGroups>H Drill Blocker</BlockGroups>
     <BlockGroups>H Rotors/Hinges</BlockGroups>
     <BlockGroups>H Pistons</BlockGroups>
-    <BlockGroups>H/UP Grinders</BlockGroups>
-    <BlockGroups>H Welders</BlockGroups>
-    <BlockGroups>H/UP Drills</BlockGroups>
     <BlockGroups>H H2 Engines</BlockGroups>
     <BlockGroups>H Gas Generators</BlockGroups>
     <BlockGroups>H/UP Production</BlockGroups>
@@ -127,6 +124,18 @@
     <PunishByNoFlyZone>false</PunishByNoFlyZone>
     <IsCriticalLimit>false</IsCriticalLimit>
     <PunishmentType>Damage</PunishmentType>
+    <LimitVisibility>Hidden</LimitVisibility>
+  </BlockLimits>
+  <BlockLimits>
+    <Name>Restricted Tools</Name>
+    <BlockGroups>H/UP Grinders</BlockGroups>
+    <BlockGroups>H Welders</BlockGroups>
+    <BlockGroups>H/UP Drills</BlockGroups>
+    <MaxCount>0</MaxCount>
+    <CrossConnectorPunishment>false</CrossConnectorPunishment>
+    <PunishByNoFlyZone>false</PunishByNoFlyZone>
+    <IsCriticalLimit>false</IsCriticalLimit>
+    <PunishmentType>ShutOff</PunishmentType>
     <LimitVisibility>Hidden</LimitVisibility>
   </BlockLimits>
 </ShipCore>
