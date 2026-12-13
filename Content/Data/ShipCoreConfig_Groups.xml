@@ -944,7 +944,7 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
-      <SubtypeId>SentinelTurret_NPC</SubtypeId>
+      <SubtypeId>KharakArsenal_SentinelTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
