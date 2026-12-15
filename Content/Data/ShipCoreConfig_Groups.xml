@@ -71,6 +71,11 @@
       <CountWeight>3</CountWeight>
     </BlockTypes>
     <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_SentinelTurret</SubtypeId>
+      <CountWeight>3</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
       <TypeId>LargeGatlingTurret</TypeId>
       <SubtypeId></SubtypeId>
       <CountWeight>3</CountWeight>
@@ -605,6 +610,11 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_SentinelTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
       <TypeId>LargeGatlingTurret</TypeId>
       <SubtypeId></SubtypeId>
       <CountWeight>1</CountWeight>
@@ -934,7 +944,7 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
-      <SubtypeId>SentinelTurret_NPC</SubtypeId>
+      <SubtypeId>KharakArsenal_SentinelTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
