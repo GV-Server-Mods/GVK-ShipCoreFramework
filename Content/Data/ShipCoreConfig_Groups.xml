@@ -949,11 +949,6 @@
     <Name>H NPC Blocks</Name>
     <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
-      <SubtypeId>GVK_AvengerGatlingTurret_NPC</SubtypeId>
-      <CountWeight>1</CountWeight>
-    </BlockTypes>
-    <BlockTypes>
-      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>KharakArsenal_AvengerTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
