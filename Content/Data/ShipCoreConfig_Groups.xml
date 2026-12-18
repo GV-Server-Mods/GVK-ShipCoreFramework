@@ -9,6 +9,11 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_ThorTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
       <SubtypeId>ARYXRailgunTurret</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -218,6 +223,11 @@
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
       <SubtypeId>ARYXHurricaneCannon</SubtypeId>
+      <CountWeight>12</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_ThorTurret</SubtypeId>
       <CountWeight>12</CountWeight>
     </BlockTypes>
     <BlockTypes>
@@ -766,6 +776,11 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_ThorTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
       <SubtypeId>ARYXRailgunTurret</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -1094,7 +1109,7 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
-      <SubtypeId>ARYXHurricaneCannon_NPC</SubtypeId>
+      <SubtypeId>KharakArsenal_ThorTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
