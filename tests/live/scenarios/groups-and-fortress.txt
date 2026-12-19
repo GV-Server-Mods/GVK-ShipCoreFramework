@@ -1,0 +1,37 @@
+# Hub #776: Ship Core group fixes and Fortress Prototech H2 engine / gas generator cap of 1.
+# Verifies in the engine: Prototech drill weighs 3 (not shadowed by Drill/any), small-grid
+# regular atmospheric thrusters cost 1 and 3 MP, and Fortress caps Prototech H2 engines and
+# Prototech O2/H2 generators at 1 each with ShutOff.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+# Prototech drill counts as 3 points (before #776, Drill/any came first and counted it as 1).
+build pdrill LargeBlockBeacon LargeBlockPrototechDrill LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"Prototech Drill (3pt x1) | 3.0" within=10
+expect world texts~"UP UTILITY POINTS — 3.0 / 40.0"
+expect world texts~"H DRILLS — 3.0 / 10.0"
+remove pdrill
+
+# Small-grid regular atmospheric thrusters cost 1 MP (small) and 3 MP (large) in MP Thrusters.
+build sgatmo SmallBlockBeacon SmallBlockSmallAtmosphericThrust SmallBlockLargeAtmosphericThrust SmallBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"MP MOBILITY POINTS — 4.0 / 140.0" within=10
+expect world texts~"Atmospheric Thruster (1pt x1) | 1.0"
+expect world texts~"Large Atmospheric Thruster (3pt x1) | 3.0"
+remove sgatmo
+
+# Fortress Core allows 1 Prototech H2 engine and 1 Prototech O2/H2 generator; a 2nd of each is shut off at full integrity.
+build fort LargeBlockBeacon_Fortress LargePrototechReactor@4,0,0 LargePrototechReactor@8,0,0 LargeBlockPrototechOxygenGenerator@12,0,0 LargeBlockPrototechOxygenGenerator@16,0,0 LargeBlockBatteryBlock@20,0,0 at=0,0,100 owner=player pin
+expect fort/LargePrototechReactor[0] enabled=false within=10
+expect fort/LargePrototechReactor[0] integrity=100
+expect fort/LargePrototechReactor[1] enabled=true
+expect fort/LargeBlockPrototechOxygenGenerator[0] enabled=false within=10
+expect fort/LargeBlockPrototechOxygenGenerator[0] integrity=100
+expect fort/LargeBlockPrototechOxygenGenerator[1] enabled=true

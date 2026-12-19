@@ -1,0 +1,34 @@
+# Hub #783: Ship Core per-faction ceilings (MaxPerFaction) on Heavy (4) and Shield (2) cores.
+# Uses a 4-letter faction tag so Beacon Limiter would skip it in game and Ship Core catches it.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+faction create TEST TestFaction
+
+# Heavy Core ceiling is 4 per faction; a 5th core beacon is removed.
+build h1 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,50 owner=player pin
+build h2 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,100 owner=player pin
+build h3 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,150 owner=player pin
+build h4 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,200 owner=player pin
+wait 3
+expect h1/LargeBlockBeacon_HeavyCore exists=true
+expect h2/LargeBlockBeacon_HeavyCore exists=true
+expect h3/LargeBlockBeacon_HeavyCore exists=true
+expect h4/LargeBlockBeacon_HeavyCore exists=true
+
+build h5 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,250 owner=player pin
+expect h5/LargeBlockBeacon_HeavyCore exists=false within=10
+
+# Shield Core ceiling is 2 per faction; a 3rd core beacon is removed.
+build s1 LargeBlockBeacon_ShieldCore LargeBlockBatteryBlock at=50,0,50 owner=player pin
+build s2 LargeBlockBeacon_ShieldCore LargeBlockBatteryBlock at=50,0,100 owner=player pin
+wait 3
+expect s1/LargeBlockBeacon_ShieldCore exists=true
+expect s2/LargeBlockBeacon_ShieldCore exists=true
+
+build s3 LargeBlockBeacon_ShieldCore LargeBlockBatteryBlock at=50,0,150 owner=player pin
+expect s3/LargeBlockBeacon_ShieldCore exists=false within=10

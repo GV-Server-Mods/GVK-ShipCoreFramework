@@ -1,0 +1,30 @@
+# Hub #785: player cores use ShutOff instead of Damage on non-warhead limits, while Kharak No Core
+# keeps Damage on its Restricted limit.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+# Shield Core restricts LargeRefinery (max 0, ShutOff): switched off and stays at 100% integrity.
+build shield LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=0,0,50 owner=player pin
+expect shield/LargeRefinery enabled=false within=10
+expect shield/LargeRefinery working=false
+expect shield/LargeRefinery integrity=100
+expect shield/LargeBlockBatteryBlock enabled=true
+expect shield/LargeBlockBatteryBlock integrity=100
+
+# Light Core allows LargeRefinery and reports ShutOff on limits, Damage on H Warheads.
+build light LargeBlockBeacon LargeRefinery LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+expect light/LargeRefinery enabled=true within=5
+expect light/LargeRefinery integrity=100
+chat /core limits
+expect world texts~"Punishment: ShutOff" within=10
+expect world texts~"Punishment: Damage"
+remove light
+
+# Coreless grid: Kharak No Core restricts LargeRefinery with Damage, dropping its integrity below 100%.
+build bare LargeRefinery LargeBlockBatteryBlock at=0,0,100 owner=player pin
+expect bare/LargeRefinery integrity<100 within=60
+expect bare/LargeBlockBatteryBlock integrity=100
