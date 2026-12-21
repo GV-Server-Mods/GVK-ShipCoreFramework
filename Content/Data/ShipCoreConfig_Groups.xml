@@ -24,6 +24,11 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
+      <SubtypeId>KharakArsenal_OsirisRailgun</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>ARYXRailgun</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -244,6 +249,11 @@
       <TypeId>LargeMissileTurret</TypeId>
       <SubtypeId>KharakArsenal_AnubisTurret</SubtypeId>
       <CountWeight>10</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>ConveyorSorter</TypeId>
+      <SubtypeId>KharakArsenal_OsirisRailgun</SubtypeId>
+      <CountWeight>8</CountWeight>
     </BlockTypes>
     <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
@@ -801,6 +811,11 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
+      <SubtypeId>KharakArsenal_OsirisRailgun</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>ARYXRailgun</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -1134,7 +1149,7 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
-      <SubtypeId>ARYXRailgun_NPC</SubtypeId>
+      <SubtypeId>KharakArsenal_OsirisRailgun_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
