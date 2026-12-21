@@ -1,30 +1,51 @@
-# Hub #785: player cores use ShutOff instead of Damage on non-warhead limits, while Kharak No Core
-# keeps Damage on its Restricted limit.
+# dedicated server
+# E53 (hub #785): player cores use ShutOff instead of Damage on non-warhead limits, a non-admin Survival player cannot
+# re-enable a shut-off over-limit block, and grinding the core beacon off triggers Kharak No Core's 50% Damage punishment.
 set world GameMode=Survival
-chat /core select Kharak No Core
+client wait 1
+set client promote=Admin
+client chat /core select Kharak No Core
 wait 2
+set client promote=None
 save
 reload
 wait 3
 
-# Shield Core restricts LargeRefinery (max 0, ShutOff): switched off and stays at 100% integrity.
-build shield LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=0,0,50 owner=player pin
+client wait 1
+
+# Shield Core restricts LargeRefinery (max 0, ShutOff): switched off at 100% integrity.
+build shield LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
 expect shield/LargeRefinery enabled=false within=10
 expect shield/LargeRefinery working=false
 expect shield/LargeRefinery integrity=100
 expect shield/LargeBlockBatteryBlock enabled=true
 expect shield/LargeBlockBatteryBlock integrity=100
 
+# Non-admin player attempts to switch the shut-off block back on in the terminal: Ship Core shuts it off again.
+client until shield/LargeRefinery exists=true within=15
+client set shield/LargeRefinery Enabled=true
+wait 3
+expect shield/LargeRefinery enabled=false within=10
+expect shield/LargeRefinery integrity=100
+
+# Grinding the core beacon off falls back to Kharak No Core, which damages restricted non-tool blocks to ~50% integrity.
+remove shield/LargeBlockBeacon_ShieldCore
+# (in the engine the repeated Damage takes the refinery down within a few ticks, so it is gone, not at 50%)
+expect shield/LargeRefinery exists=false within=60
+expect shield/LargeBlockBatteryBlock integrity=100
+
 # Light Core allows LargeRefinery and reports ShutOff on limits, Damage on H Warheads.
-build light LargeBlockBeacon LargeRefinery LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+remove shield
+build light LargeBlockBeacon LargeRefinery LargeBlockBatteryBlock at=client+0,0,-8 owner=client share=All pin
 expect light/LargeRefinery enabled=true within=5
 expect light/LargeRefinery integrity=100
-chat /core limits
-expect world texts~"Punishment: ShutOff" within=10
-expect world texts~"Punishment: Damage"
+client until light/LargeRefinery exists=true within=15
+client chat /core limits
+client expect world texts~"Punishment: ShutOff" within=10
+client expect world texts~"Punishment: Damage"
 remove light
 
 # Coreless grid: Kharak No Core restricts LargeRefinery with Damage, dropping its integrity below 100%.
-build bare LargeRefinery LargeBlockBatteryBlock at=0,0,100 owner=player pin
+build bare LargeRefinery LargeBlockBatteryBlock at=0,0,100 owner=client share=All pin
 expect bare/LargeRefinery integrity<100 within=60
 expect bare/LargeBlockBatteryBlock integrity=100

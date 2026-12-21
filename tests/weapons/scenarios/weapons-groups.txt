@@ -1,0 +1,34 @@
+# E51 (hub #776): with GVK_Weapons loaded, Light Core counts the small-grid reloadable rocket launcher
+# (Missiles_Rockets_SGReloadableLauncher) at 2 UP / 1 H and ConveyorSorter warheads under H Warheads (0.5 small / 1 large),
+# while Shield Core and Scrap Core damage warheads under Restricted Warheads.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+# Small-grid Light Core: SG reloadable launcher (2 UP, 1 H) and ConveyorSorter SmallWarhead (0.5 H Warheads).
+build sg SmallBlockBeacon Missiles_Rockets_SGReloadableLauncher SmallWarhead SmallBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 2.0 / 40.0" within=10
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+expect world texts~"H WARHEADS — 0.5 / 10.0"
+remove sg
+
+# Large-grid Light Core: ConveyorSorter LargeWarhead (1.0 H Warheads).
+build lg LargeBlockBeacon LargeWarhead LargeBlockBatteryBlock at=player+0,0,-8 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"H WARHEADS — 1.0 / 10.0" within=10
+remove lg
+
+# Shield Core and Scrap Core: Restricted Warheads uses Damage punishment (damages the warhead while leaving battery intact).
+build sh LargeBlockArmorBlock@0,-1,0 LargeBlockArmorBlock@1,-1,0 LargeBlockArmorBlock@2,-1,0 LargeWarhead@0,0,0 LargeBlockBeacon_ShieldCore@1,0,0 LargeBlockBatteryBlock@2,0,0 at=0,0,60 owner=player pin noplate
+build sc SmallBlockArmorBlock@0,-1,0 SmallBlockArmorBlock@1,-1,0 SmallBlockArmorBlock@2,-1,0 SmallWarhead@0,0,0 SmallBlockBeacon_Scrap@1,0,0 SmallBlockBatteryBlock@2,0,0 at=0,0,90 owner=player pin noplate
+# Damage: the Large warhead is taken down within a few ticks in the engine, so it is gone; the Small one is hurt; the battery is untouched
+expect sh/LargeWarhead exists=false within=60
+expect sh/LargeBlockBatteryBlock integrity=100
+expect sc/SmallWarhead integrity<100 within=60
+expect sc/SmallBlockBatteryBlock integrity=100
