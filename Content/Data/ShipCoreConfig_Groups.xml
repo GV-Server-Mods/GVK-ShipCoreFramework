@@ -18,6 +18,11 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_AnubisTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>ARYXRailgun</SubtypeId>
       <CountWeight>1</CountWeight>
@@ -233,6 +238,11 @@
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
       <SubtypeId>ARYXRailgunTurret</SubtypeId>
+      <CountWeight>10</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_AnubisTurret</SubtypeId>
       <CountWeight>10</CountWeight>
     </BlockTypes>
     <BlockTypes>
@@ -785,6 +795,11 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
+      <TypeId>LargeMissileTurret</TypeId>
+      <SubtypeId>KharakArsenal_AnubisTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
       <TypeId>ConveyorSorter</TypeId>
       <SubtypeId>ARYXRailgun</SubtypeId>
       <CountWeight>1</CountWeight>
@@ -1114,7 +1129,7 @@
     </BlockTypes>
     <BlockTypes>
       <TypeId>LargeMissileTurret</TypeId>
-      <SubtypeId>ARYXRailgunTurret_NPC</SubtypeId>
+      <SubtypeId>KharakArsenal_AnubisTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
