@@ -1,5 +1,5 @@
 # dedicated server
-# known defect: Ship Core trims no over-ceiling core at a restart (E52, hub GVK-Settings#783)
+# known defect: Ship Core trims no over-ceiling core at a restart (E52, hub GVK-Settings#923)
 # E52 (hub #783): a second player joining pushes a faction over the Heavy Core ceiling (4).
 # The join itself removes nothing; the next restart trims exactly one core.
 # Beacon Limiter skips 4-letter tags as NPC ones, but no player faction has one: the server cuts a player's tag to 3 letters.

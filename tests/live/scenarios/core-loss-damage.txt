@@ -1,5 +1,5 @@
 # dedicated server
-# known defect: a grid that loses its core can lose its restricted refinery instead of dropping it to half (E53, hub GVK-Settings#785)
+# known defect: a grid that loses its core can lose its restricted refinery instead of dropping it to half (E53, hub GVK-Settings#920)
 # Kharak No Core punishes a restricted block with Damage, which Ship Core works out as "down to 50%" (Workshop 3552595651,
 # Server/Enforcement/Utils.BlockActions.cs lines 151-154). The game applies that damage after the tick, and losing a core
 # queues the recalculation more than once, so two punishments in one tick add up to 100% and destroy the block. It is a
