@@ -1,0 +1,51 @@
+# dedicated server
+# E52 (hub #783): a second player joining pushes a faction with a 4-letter tag over the Heavy Core ceiling (4).
+# The join itself removes nothing; the next restart trims exactly one core.
+# Beacon Limiter skips the NPC tags, so Ship Core's MaxPerFaction has to hold for a tag of 4 or more letters.
+set world GameMode=Survival
+client wait 1
+set client promote=Admin
+client chat /core select Kharak No Core
+wait 2
+set client promote=None
+save
+reload
+wait 3
+client wait 1
+client2 wait 1
+
+# A player's own faction screen allows 3 letters at most, so the server makes the 4-letter tag.
+faction create HVY4 "Heavy Four" npc
+joinfaction client HVY4
+expect client faction=HVY4 within=5
+expect client2 faction=none
+
+# The first player fills the ceiling: 4 of 4.
+build h1 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,50 owner=client share=Faction pin
+build h2 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,100 owner=client share=Faction pin
+build h3 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,150 owner=client share=Faction pin
+build h4 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,200 owner=client share=Faction pin
+wait 5
+expect */LargeBlockBeacon_HeavyCore count=4
+
+# The ceiling holds for this tag while playing: a 5th core is refused.
+build over LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,300 owner=client share=Faction pin
+expect over/LargeBlockBeacon_HeavyCore exists=false within=10
+
+# The second player has no faction, so their own Heavy Core stands.
+build guest LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,250 owner=client2 share=Faction pin
+wait 5
+expect guest/LargeBlockBeacon_HeavyCore exists=true
+
+# They join: 5 of 4, and nobody loses a core while the server runs.
+joinfaction client2 HVY4
+expect client2 faction=HVY4 within=5
+wait 10
+expect */LargeBlockBeacon_HeavyCore count=5
+
+# The restart trims one core, no more.
+save
+reload
+until */LargeBlockBeacon_HeavyCore count=4 within=30
+wait 10
+expect */LargeBlockBeacon_HeavyCore count=4
