@@ -93,14 +93,35 @@ namespace GVKShipCoreFramework.Tests
             Assert.Equal("Damage", (string)warheads.Element("PunishmentType"));
         }
 
+        // Hub GVK-Settings#920: a Damage punishment can land twice in one tick and destroy the block, so No Core
+        // damages only warheads and the player-banned NPC blocks.
         [Fact]
-        public void No_core_keeps_damage_on_restricted_and_warheads()
+        public void No_core_shuts_off_every_limit_except_warheads_and_npc_blocks()
         {
-            var limits = LoadRoot("ShipCoreConfig_No_Core.xml").Elements("BlockLimits").ToDictionary(l => (string)l.Element("Name"));
+            var limits = LoadRoot("ShipCoreConfig_No_Core.xml").Elements("BlockLimits").ToList();
+            var damage = new[] { "H Warheads", "Restricted NPC Blocks" };
 
-            Assert.Equal("Damage", (string)limits["Restricted"].Element("PunishmentType"));
-            Assert.Equal("Damage", (string)limits["H Warheads"].Element("PunishmentType"));
-            Assert.Equal("ShutOff", (string)limits["Restricted Tools"].Element("PunishmentType"));
+            foreach (var limit in limits)
+            {
+                var name = (string)limit.Element("Name");
+                var expected = damage.Contains(name) ? "Damage" : "ShutOff";
+                Assert.True((string)limit.Element("PunishmentType") == expected, $"No Core limit '{name}' must use {expected}");
+            }
+
+            var byName = limits.ToDictionary(l => (string)l.Element("Name"));
+            Assert.Equal(new[] { "H Warheads" }, byName["H Warheads"].Elements("BlockGroups").Select(g => (string)g).ToArray());
+            Assert.Equal(new[] { "H NPC Blocks" }, byName["Restricted NPC Blocks"].Elements("BlockGroups").Select(g => (string)g).ToArray());
+            Assert.Equal(0, (int)byName["Restricted NPC Blocks"].Element("MaxCount"));
+        }
+
+        [Fact]
+        public void No_core_lists_npc_blocks_in_one_limit_only()
+        {
+            var holders = LoadRoot("ShipCoreConfig_No_Core.xml").Elements("BlockLimits")
+                .Where(l => l.Elements("BlockGroups").Any(g => (string)g == "H NPC Blocks"))
+                .Select(l => (string)l.Element("Name")).ToArray();
+
+            Assert.Equal(new[] { "Restricted NPC Blocks" }, holders);
         }
 
         [Theory]

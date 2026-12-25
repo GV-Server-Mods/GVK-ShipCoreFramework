@@ -35,7 +35,7 @@ remove med
 
 # A grid with no core: the Kharak No Core profile caps welders, grinders and drills at 0 with the ShutOff punishment, so
 # the framework switches them off and they stay off (re-enabling one switches it off again), and it leaves the battery
-# alone. The weapon, shield and rotor limits in the same profile keep the Damage punishment.
+# alone. Its other limits shut off too, except warheads and NPC-only blocks, which keep Damage (hub #920).
 build bare LargeBlockBatteryBlock GVK_LargeShipWelder GVK_LargeShipGrinder GVK_LargeBlockDrill owner=player pin
 expect bare/GVK_LargeShipWelder enabled=false within=60
 expect bare/GVK_LargeShipGrinder enabled=false

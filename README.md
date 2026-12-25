@@ -3,7 +3,7 @@
 The grid classes of the **GV: Deserts of Kharak (GVK)** server, as a content pack for the Ship Core Framework mod. Each class (Light, Support, Medium, Heavy, Fortress, Small, the scrap, pipeline and shield cores, and the NPC cores) sets how many blocks a grid may have, whether it moves, its speed and boost, and how many of each kind of block it may carry. Workshop item: 3612475191.
 
 ## Philosophy
-- **The framework enforces the rules, not admins.** A grid that goes over a critical limit has the offending blocks switched off; over a soft limit it takes damage.
+- **The framework enforces the rules, not admins.** A grid that goes over a limit has the offending blocks switched off. Only warheads, and NPC-only blocks on a grid with no core, take damage instead.
 - **One ladder to learn.** Every player class uses the same families of limits, so moving up a class only changes the numbers.
 - **NPCs are not limited.** The NPC cores have no block, MP or UP limits, only a speed.
 
