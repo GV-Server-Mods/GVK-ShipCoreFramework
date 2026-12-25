@@ -118,6 +118,17 @@
     <BlockGroups>H Fortress Utility</BlockGroups>
     <BlockGroups>UP Weapons</BlockGroups>
     <BlockGroups>H Salvage Turrets</BlockGroups>
+    <ExcludedBlockGroups>H NPC Blocks</ExcludedBlockGroups>
+    <MaxCount>0</MaxCount>
+    <CrossConnectorPunishment>false</CrossConnectorPunishment>
+    <PunishByNoFlyZone>false</PunishByNoFlyZone>
+    <IsCriticalLimit>false</IsCriticalLimit>
+    <PunishmentType>ShutOff</PunishmentType>
+    <LimitVisibility>Hidden</LimitVisibility>
+  </BlockLimits>
+  <!-- Damage only blocks players can never own (all banned for players in Block Restrictions), so a defeated NPC still loses value (hub GVK-Settings#920). -->
+  <BlockLimits>
+    <Name>Restricted NPC Blocks</Name>
     <BlockGroups>H NPC Blocks</BlockGroups>
     <MaxCount>0</MaxCount>
     <CrossConnectorPunishment>false</CrossConnectorPunishment>

@@ -1,9 +1,10 @@
 # dedicated server
-# known defect: a grid that loses its core can lose its restricted refinery instead of dropping it to half (E53, hub GVK-Settings#920)
-# Kharak No Core punishes a restricted block with Damage, which Ship Core works out as "down to 50%" (Workshop 3552595651,
-# Server/Enforcement/Utils.BlockActions.cs lines 151-154). The game applies that damage after the tick, and losing a core
-# queues the recalculation more than once, so two punishments in one tick add up to 100% and destroy the block. It is a
-# race, so this tries six small grids in turn; the checks below are the right behavior and all hold once it is fixed.
+# E53, hub GVK-Settings#920: a grid that loses its core keeps its restricted refinery, switched off and undamaged.
+# Kharak No Core used to punish restricted blocks with Damage ("down to 50%", Workshop 3552595651,
+# Server/Enforcement/Utils.BlockActions.cs lines 151-154). Losing a core queues the recalculation more than once, so two
+# hits in one tick added up to 100% and destroyed the refinery. No Core now shuts restricted blocks off (only warheads and
+# NPC-only blocks keep Damage). Three grids in turn, since the old loss was a race.
+# Switching the refinery back on must shut it off again (GridComponent.Blocks.cs 254-275): proof No Core governs it.
 set world GameMode=Survival
 client wait 1
 set client promote=Admin
@@ -18,53 +19,29 @@ client wait 1
 build try1 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
 expect try1/LargeRefinery enabled=false integrity=100 within=10
 remove try1/LargeBlockBeacon_ShieldCore
-until try1/LargeRefinery integrity<100 within=60
-wait 3
-expect try1/LargeRefinery exists=true
-expect try1/LargeRefinery integrity>45 integrity<55
+wait 60
+expect try1/LargeRefinery exists=true enabled=false integrity=100
+set try1/LargeRefinery enabled=true
+expect try1/LargeRefinery enabled=false within=10
+expect try1/LargeRefinery integrity=100
 remove try1
 
 build try2 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
 expect try2/LargeRefinery enabled=false integrity=100 within=10
 remove try2/LargeBlockBeacon_ShieldCore
-until try2/LargeRefinery integrity<100 within=60
-wait 3
-expect try2/LargeRefinery exists=true
-expect try2/LargeRefinery integrity>45 integrity<55
+wait 60
+expect try2/LargeRefinery exists=true enabled=false integrity=100
+set try2/LargeRefinery enabled=true
+expect try2/LargeRefinery enabled=false within=10
+expect try2/LargeRefinery integrity=100
 remove try2
 
 build try3 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
 expect try3/LargeRefinery enabled=false integrity=100 within=10
 remove try3/LargeBlockBeacon_ShieldCore
-until try3/LargeRefinery integrity<100 within=60
-wait 3
-expect try3/LargeRefinery exists=true
-expect try3/LargeRefinery integrity>45 integrity<55
+wait 60
+expect try3/LargeRefinery exists=true enabled=false integrity=100
+set try3/LargeRefinery enabled=true
+expect try3/LargeRefinery enabled=false within=10
+expect try3/LargeRefinery integrity=100
 remove try3
-
-build try4 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
-expect try4/LargeRefinery enabled=false integrity=100 within=10
-remove try4/LargeBlockBeacon_ShieldCore
-until try4/LargeRefinery integrity<100 within=60
-wait 3
-expect try4/LargeRefinery exists=true
-expect try4/LargeRefinery integrity>45 integrity<55
-remove try4
-
-build try5 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
-expect try5/LargeRefinery enabled=false integrity=100 within=10
-remove try5/LargeBlockBeacon_ShieldCore
-until try5/LargeRefinery integrity<100 within=60
-wait 3
-expect try5/LargeRefinery exists=true
-expect try5/LargeRefinery integrity>45 integrity<55
-remove try5
-
-build try6 LargeBlockBeacon_ShieldCore LargeRefinery LargeBlockBatteryBlock at=client+0,3,8 station owner=client share=All
-expect try6/LargeRefinery enabled=false integrity=100 within=10
-remove try6/LargeBlockBeacon_ShieldCore
-until try6/LargeRefinery integrity<100 within=60
-wait 3
-expect try6/LargeRefinery exists=true
-expect try6/LargeRefinery integrity>45 integrity<55
-remove try6

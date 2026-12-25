@@ -1582,6 +1582,16 @@
       <SubtypeId>SafeZoneBlockNPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
+    <BlockTypes>
+      <TypeId>InteriorTurret</TypeId>
+      <SubtypeId>LargeInteriorTurret_NPC</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
+    <BlockTypes>
+      <TypeId>InteriorTurret</TypeId>
+      <SubtypeId>NpcLargeInteriorTurret</SubtypeId>
+      <CountWeight>1</CountWeight>
+    </BlockTypes>
   </BlockGroup>
   <BlockGroup>
     <Name>H Fortress Weapons</Name>

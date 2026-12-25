@@ -1,0 +1,18 @@
+# Hub GVK-Settings#920: under Kharak No Core, NPC-only blocks (H NPC Blocks, all banned for players) still take Damage so a
+# defeated NPC loses value, while an ordinary restricted block on the same grid is only switched off and keeps full integrity.
+set world GameMode=Survival
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+build npc LargeBlockBeacon_ShieldCore LargeGatlingTurret_NPC LargeRefinery LargeBlockBatteryBlock at=player+0,3,-30 station owner=player share=All
+expect npc/LargeGatlingTurret_NPC integrity=100 within=10
+expect npc/LargeRefinery enabled=false integrity=100 within=10
+remove npc/LargeBlockBeacon_ShieldCore
+until npc/LargeGatlingTurret_NPC integrity<100 within=60
+wait 10
+expect npc/LargeRefinery exists=true enabled=false integrity=100
+expect npc/LargeBlockBatteryBlock integrity=100
+remove npc
