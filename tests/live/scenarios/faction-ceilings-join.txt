@@ -1,0 +1,54 @@
+# dedicated server
+# known defect: Ship Core trims no over-ceiling core at a restart (E52, hub GVK-Settings#923)
+# E52 (hub #783): a second player joining pushes a faction over the Heavy Core ceiling (4).
+# The join itself removes nothing; the next restart trims exactly one core.
+# Beacon Limiter skips 4-letter tags as NPC ones, but no player faction has one: the server cuts a player's tag to 3 letters.
+set world GameMode=Survival
+client wait 1
+set client promote=Admin
+client chat /core select Kharak No Core
+wait 2
+set client promote=None
+save
+reload
+wait 3
+client wait 1
+client2 wait 1
+
+client faction create HVY "Heavy Four"
+expect client faction=HVY within=5
+expect client2 faction=none
+
+# The first player fills the ceiling: 4 of 4.
+build h1 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,50 owner=client share=Faction pin
+build h2 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,100 owner=client share=Faction pin
+build h3 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,150 owner=client share=Faction pin
+build h4 LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,200 owner=client share=Faction pin
+wait 5
+expect */LargeBlockBeacon_HeavyCore count=4
+
+# The ceiling holds while playing: a 5th core is refused.
+build over LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,300 owner=client share=Faction pin
+expect over/LargeBlockBeacon_HeavyCore exists=false within=10
+
+# The second player has no faction, so their own Heavy Core stands.
+build guest LargeBlockBeacon_HeavyCore LargeBlockBatteryBlock at=0,0,250 owner=client2 share=Faction pin
+wait 5
+expect guest/LargeBlockBeacon_HeavyCore exists=true
+
+# They join: 5 of 4, and nobody loses a core while the server runs.
+# As an admin for a moment, because only a leader or an admin may accept a request.
+set client2 promote=Admin
+client2 faction join HVY
+set client2 promote=None
+expect client2 faction=HVY within=5
+wait 10
+expect */LargeBlockBeacon_HeavyCore count=5
+
+# The restart should trim one core, no more. Ship Core checks every grid on worker threads at load (Session.Run.cs), but adds
+# each to the faction's count on the game thread afterwards, so no grid sees the count over the ceiling.
+save
+reload
+until */LargeBlockBeacon_HeavyCore count=4 within=30
+wait 10
+expect */LargeBlockBeacon_HeavyCore count=4
