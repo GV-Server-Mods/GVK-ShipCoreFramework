@@ -118,6 +118,7 @@
     <BlockGroups>H Fortress Utility</BlockGroups>
     <BlockGroups>UP Weapons</BlockGroups>
     <BlockGroups>H Salvage Turrets</BlockGroups>
+    <ExcludedBlockGroups>H NPC Blocks</ExcludedBlockGroups>
     <MaxCount>0</MaxCount>
     <CrossConnectorPunishment>false</CrossConnectorPunishment>
     <PunishByNoFlyZone>false</PunishByNoFlyZone>

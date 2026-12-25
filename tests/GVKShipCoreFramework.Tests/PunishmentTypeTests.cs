@@ -124,6 +124,16 @@ namespace GVKShipCoreFramework.Tests
             Assert.Equal(new[] { "Restricted NPC Blocks" }, holders);
         }
 
+        // H Interior Turrets matches every InteriorTurret, the NPC ones too; the exclusion keeps those on Damage only.
+        [Fact]
+        public void No_core_restricted_excludes_npc_blocks()
+        {
+            var restricted = LoadRoot("ShipCoreConfig_No_Core.xml").Elements("BlockLimits")
+                .Single(l => (string)l.Element("Name") == "Restricted");
+
+            Assert.Equal(new[] { "H NPC Blocks" }, restricted.Elements("ExcludedBlockGroups").Select(g => (string)g).ToArray());
+        }
+
         [Theory]
         [MemberData(nameof(NpcCoreFiles))]
         public void Npc_cores_have_no_block_limits(string file)
