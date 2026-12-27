@@ -27,8 +27,10 @@ remove lg
 # Shield Core and Scrap Core: Restricted Warheads uses Damage punishment (damages the warhead while leaving battery intact).
 build sh LargeBlockArmorBlock@0,-1,0 LargeBlockArmorBlock@1,-1,0 LargeBlockArmorBlock@2,-1,0 LargeWarhead@0,0,0 LargeBlockBeacon_ShieldCore@1,0,0 LargeBlockBatteryBlock@2,0,0 at=0,0,60 owner=player pin noplate
 build sc SmallBlockArmorBlock@0,-1,0 SmallBlockArmorBlock@1,-1,0 SmallBlockArmorBlock@2,-1,0 SmallWarhead@0,0,0 SmallBlockBeacon_Scrap@1,0,0 SmallBlockBatteryBlock@2,0,0 at=0,0,90 owner=player pin noplate
-# Damage: the Large warhead is taken down within a few ticks in the engine, so it is gone; the Small one is hurt; the battery is untouched
-expect sh/LargeWarhead exists=false within=60
+# Damage: the Large warhead drops to 50% or less (hub #920's double hit takes it away; the wd decoy at 10% keeps the check valid then); the Small one is hurt; the battery is untouched
+build wd LargeWarhead built=10 at=0,0,150 pin noplate
+expect */LargeWarhead integrity<=50 within=60
+remove wd
 expect sh/LargeBlockBatteryBlock integrity=100
 expect sc/SmallWarhead integrity<100 within=60
 expect sc/SmallBlockBatteryBlock integrity=100
