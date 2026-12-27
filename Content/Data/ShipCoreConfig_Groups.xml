@@ -146,7 +146,7 @@
       <CountWeight>4</CountWeight>
     </BlockTypes>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>LargeGatlingTurret</TypeId>
       <SubtypeId>AutoCannonTurret</SubtypeId>
       <CountWeight>4</CountWeight>
     </BlockTypes>
@@ -705,7 +705,7 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>LargeGatlingTurret</TypeId>
       <SubtypeId>AutoCannonTurret</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>
@@ -1053,7 +1053,7 @@
       <CountWeight>1</CountWeight>
     </BlockTypes>
     <BlockTypes>
-      <TypeId>LargeMissileTurret</TypeId>
+      <TypeId>LargeGatlingTurret</TypeId>
       <SubtypeId>AutoCannonTurret_NPC</SubtypeId>
       <CountWeight>1</CountWeight>
     </BlockTypes>

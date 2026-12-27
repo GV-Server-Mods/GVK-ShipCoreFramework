@@ -32,3 +32,11 @@ expect sh/LargeWarhead exists=false within=60
 expect sh/LargeBlockBatteryBlock integrity=100
 expect sc/SmallWarhead integrity<100 within=60
 expect sc/SmallBlockBatteryBlock integrity=100
+
+# Hub #932: the small 30mm Autocannon Turret on Keen's block type (LargeGatlingTurret/AutoCannonTurret) counts 4 UP / 1 H.
+build ac SmallBlockBeacon LargeGatlingTurret/AutoCannonTurret SmallBlockBatteryBlock at=player+0,0,-12 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 4.0 / 40.0" within=10
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+remove ac
