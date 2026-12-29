@@ -1,6 +1,7 @@
 # E51 (hub #776): with GVK_Weapons loaded, Light Core counts the small-grid reloadable rocket launcher
 # (Missiles_Rockets_SGReloadableLauncher) at 2 UP / 1 H and ConveyorSorter warheads under H Warheads (0.5 small / 1 large),
-# while Shield Core and Scrap Core damage warheads under Restricted Warheads.
+# while Shield Core and Scrap Core damage warheads under Restricted Warheads. It also counts the small 30mm Autocannon
+# Turret and the five Kharak Arsenal guns. Each limits window is closed after its checks: an open one would pass later checks.
 set world GameMode=Survival
 chat /core select Kharak No Core
 wait 2
@@ -15,6 +16,7 @@ chat /core limits
 expect world texts~"UP UTILITY POINTS — 2.0 / 40.0" within=10
 expect world texts~"H WEAPONS — 1.0 / 50.0"
 expect world texts~"H WARHEADS — 0.5 / 10.0"
+dialog close
 remove sg
 
 # Large-grid Light Core: ConveyorSorter LargeWarhead (1.0 H Warheads).
@@ -22,6 +24,7 @@ build lg LargeBlockBeacon LargeWarhead LargeBlockBatteryBlock at=player+0,0,-8 o
 wait 3
 chat /core limits
 expect world texts~"H WARHEADS — 1.0 / 10.0" within=10
+dialog close
 remove lg
 
 # Shield Core and Scrap Core: Restricted Warheads uses Damage punishment (damages the warhead while leaving battery intact).
@@ -41,4 +44,56 @@ wait 3
 chat /core limits
 expect world texts~"UP UTILITY POINTS — 4.0 / 40.0" within=10
 expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
 remove ac
+expect world texts!~"UTILITY POINTS"
+
+# The five Kharak Arsenal guns, one at a time on a Light Core: the Utility Points and Relic Weapon count players are told.
+build thor LargeBlockBeacon LargeMissileTurret/KharakArsenal_ThorTurret LargeBlockBatteryBlock at=player+0,0,-20 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 12.0 / 40.0" within=10
+expect world texts~"H RELIC WEAPONS — 1.0 / 2.0"
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
+remove thor
+expect world texts!~"UTILITY POINTS"
+
+build anubis LargeBlockBeacon LargeMissileTurret/KharakArsenal_AnubisTurret LargeBlockBatteryBlock at=player+0,0,-20 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 10.0 / 40.0" within=10
+expect world texts~"H RELIC WEAPONS — 1.0 / 2.0"
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
+remove anubis
+expect world texts!~"UTILITY POINTS"
+
+build osiris LargeBlockBeacon ConveyorSorter/KharakArsenal_OsirisRailgun LargeBlockBatteryBlock at=player+0,0,-20 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 8.0 / 40.0" within=10
+expect world texts~"H RELIC WEAPONS — 1.0 / 2.0"
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
+remove osiris
+expect world texts!~"UTILITY POINTS"
+
+build avenger LargeBlockBeacon ConveyorSorter/KharakArsenal_AvengerTurret LargeBlockBatteryBlock at=player+0,0,-20 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 6.0 / 40.0" within=10
+expect world texts~"H RELIC WEAPONS — 0.0 / 2.0"
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
+remove avenger
+expect world texts!~"UTILITY POINTS"
+
+build sentinel LargeBlockBeacon LargeMissileTurret/KharakArsenal_SentinelTurret LargeBlockBatteryBlock at=player+0,0,-20 owner=player pin
+wait 3
+chat /core limits
+expect world texts~"UP UTILITY POINTS — 3.0 / 40.0" within=10
+expect world texts~"H RELIC WEAPONS — 0.0 / 2.0"
+expect world texts~"H WEAPONS — 1.0 / 50.0"
+dialog close
+remove sentinel
